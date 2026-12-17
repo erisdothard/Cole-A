@@ -130,7 +130,7 @@ export class Broadcast {
     this.texts = []
     if (t.slug === 'bio') {
       this.mount(this.textWindow('OPERATOR.TXT', `<p>${BIO}</p><p><b>${CONTACT.line}</b></p>`, 0.22))
-      this.mount(this.textWindow('CALL-IN', `<p><b>BOOK CVZ</b></p><p><a href="mailto:${CONTACT.email}">${CONTACT.email}</a><br><a href="${CONTACT.instagramUrl}" target="_blank" rel="noopener">${CONTACT.instagram}</a></p>`, 0.62, 0.68))
+      this.mount(this.textWindow('CALL-IN', `<p><b>BOOK CVZ</b></p><p><a href="mailto:${CONTACT.email}">${CONTACT.email}</a><br><a href="${CONTACT.instagramUrl}" target="_blank" rel="noopener">${CONTACT.instagram}</a></p><p class="siteby">SITE BY <a href="https://www.syntraai.tech" target="_blank" rel="noopener">SYNTRA AI</a></p>`, 0.62, 0.68))
     }
   }
 
@@ -229,7 +229,7 @@ export class Broadcast {
     sfx.detach(); sfx.duck(false); this.burst(160); sfx.click()
     const m = $('#lock-media'); m.classList.remove('pair'); m.classList.add('text')
     m.innerHTML = p === 'about' ? `<div class="page"><h2>OPERATOR</h2><p>${BIO}</p><p><b>${CONTACT.line}</b></p></div>`
-      : `<div class="page"><h2>CALL-IN</h2><p><b>BOOK CVZ</b></p><p><a href="mailto:${CONTACT.email}">${CONTACT.email}</a></p><p><a href="${CONTACT.instagramUrl}" target="_blank" rel="noopener">${CONTACT.instagram}</a></p><p>${CONTACT.line} · NASHVILLE</p></div>`
+      : `<div class="page"><h2>CALL-IN</h2><p><b>BOOK CVZ</b></p><p><a href="mailto:${CONTACT.email}">${CONTACT.email}</a></p><p><a href="${CONTACT.instagramUrl}" target="_blank" rel="noopener">${CONTACT.instagram}</a></p><p>${CONTACT.line} · NASHVILLE</p><p class="siteby">SITE BY <a href="https://www.syntraai.tech" target="_blank" rel="noopener">SYNTRA AI</a></p></div>`
     $('#lk-title').textContent = p === 'about' ? 'COLE ANDERSON' : 'CONTACT'; $('#lk-note').textContent = p === 'about' ? 'VISUAL DESIGN · SCREEN PRINT · DJ' : CONTACT.email.toUpperCase()
     $('#lk-count').textContent = `TAPE ${pad(bio.n)} BIO / ${p!.toUpperCase()}`; $('#osd-where').textContent = p!.toUpperCase(); $('#lk-tc').textContent = `SP ${this.tc()}`
     $('#lock').hidden = false; this.tube.classList.add('locked'); $('#osd-hover').hidden = true
